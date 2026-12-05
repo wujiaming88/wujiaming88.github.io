@@ -63,3 +63,4 @@ exclude:
   - vendor
   - wrangler.toml
   - scripts
+  - .agents
