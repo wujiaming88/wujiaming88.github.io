@@ -64,3 +64,5 @@ exclude:
   - wrangler.toml
   - scripts
   - .agents
+  - COMPONENT.md
+  - CONTENT.md
