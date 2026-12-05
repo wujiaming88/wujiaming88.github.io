@@ -109,10 +109,9 @@ All colors, fonts, spacing, radii, and shadows come from CSS custom properties i
 - Navbar, back-to-top: 1000
 - Reading progress bar, hamburger: 1001
 - Dropdown menus: 1100
-- Share modal: 2000
 - Search modal: 9999
 
-New layers: place between 1100–2000. Never exceed 2000.
+New overlays sit above dropdowns and below the search modal. The article share bar and its modal were removed; do not add `.share-btn` or a share-modal layer back.
 
 ## Component Standards (from DESIGN.md §7)
 
@@ -135,7 +134,6 @@ Entire card is one `<a>`, do not nest links inside.
 - **Secondary** (`.page-btn`): card background, `1px --border-color`, `--radius-sm`, `--accent` text, 0.88rem; hover → solid `--accent` with white text
 - **Solid accent**: `--accent` background, white text; hover → lift, add `--accent-glow` shadow
 - **Icon button** (`.nav-icon-btn`): no border, `--text-secondary` with 0.75 opacity; hover → opaque, `--bg-tertiary`, lift 1px
-- **Circular share button** (`.share-btn`): 40px circle, card background, `1px --hairline`; hover → fill platform brand color, white icon, lift 2px; mobile 44px min
 
 Hover lift ≤ 2px. Keyboard focus: 2px `--accent` outline, 2px offset. Disabled: reduce opacity, `cursor: not-allowed`.
 
@@ -150,22 +148,16 @@ Hover lift ≤ 2px. Keyboard focus: 2px `--accent` outline, 2px offset. Disabled
 
 ### Blockquotes
 
-**规范目标 (target spec, DESIGN.md §7.6):**
+Current article CSS (`assets/post.css` refined layer, higher specificity) already matches the DESIGN.md target. An earlier gradient rule in the same file is overridden and is not what readers see.
+
 - Left: 3px solid `--accent` bar
-- Background: `--accent` at 5% opacity (single color, no gradient)
-- Right border-radius: `--radius-md`
+- Background: `color-mix(in srgb, var(--accent) 5%, transparent)` (single wash, no gradient)
+- Right border-radius: 12px
 - Padding: `1.25rem 1.6rem`
 - Shadow: `--shadow-soft`
-- No quotation marks, no gradient
+- Large quotation mark (`::before`) is `display: none`
 
-**现行渲染 (current implementation):**
-- Left: 4px solid `--accent` bar
-- Background: `--accent` 4% → 2% gradient (will be changed)
-- Right border-radius: `--radius-lg`
-- Padding: `1.5rem 1.75rem`
-- No shadow
-
-New blockquotes: follow 规范目标. When refactoring, migrate to target spec.
+Write plain Markdown blockquotes. Do not add gradient fills or decorative quote marks.
 
 ### Tables
 
@@ -176,18 +168,12 @@ New blockquotes: follow 规范目标. When refactoring, migrate to target spec.
 - Cell line-height 1.6
 - Top-right "复制" button (hide on touch devices)
 
-**规范目标 styling:**
-- Outer: `1px --hairline` border, `--shadow-soft`
-- Header: `--c-accent-700` text (not uppercase), `--c-accent-50` gradient background, 1px light bottom line
-- Rows: no lines between rows, even rows 3.5% `--accent` zebra background
-- Hover: 4% `--accent` background
+**Current article tables** (refined layer in `post.css`, which wins over older gridline rules):
+- Outer: `1px --hairline`, `--shadow-soft`
+- Header: `--c-accent-700` (dark theme `--accent-light`), not uppercase, letter-spacing 0, `--c-accent-50` wash, one `--hairline` under the header
+- Rows: no per-row rules; even rows 3.5% `--accent` zebra
 
-**现行渲染:**
-- Outer: `1px --border-color`, `--shadow-sm`
-- Header: `--accent` text, uppercase, letter-spacing 0.5px, 6% `--accent` background, 2px `--border-color` bottom line
-- Rows: 1px `--border-color` between rows (last row none), even rows 2% `--accent` zebra, hover 4% `--accent`
-
-New tables: follow 规范目标. Refactor: migrate to target.
+New tables: standard Markdown tables. The copy-scroll wrapper is added by the existing script. Do not compress columns.
 
 ### Code
 
@@ -265,7 +251,7 @@ Do not add visible `<hr>` lines, diamond ornaments, or decorative separators.
 - Body text: ≥4.5:1
 - Large text (≥24px or ≥19px bold): ≥3:1
 - UI components/graphics: ≥3:1
-- **Known issues (to fix):** `--text-tertiary` in both themes, deep-theme `--accent` on `--bg-card` are below threshold. For now: use `--text-tertiary` only for auxiliary info that context makes clear (repeated dates, footer), not for essential content (captions, sources, reading time).
+- Tertiary and dark secondary were already raised (`--text-tertiary` is `#6b7280` in light and `#8a8a93` in dark, matching the implementation note in `AGENTS.md`). Do not treat the older failing values in DESIGN.md §10 as current. Still reserve `--text-tertiary` for auxiliary info (repeated dates, footer), not captions, sources, or reading time. Dark table headers use `--accent-light`.
 
 **Keyboard & semantics:**
 - All interactive elements: visible 2px `--accent` focus outline, 2px offset

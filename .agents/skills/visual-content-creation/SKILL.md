@@ -180,16 +180,14 @@ Use for key insights, citations, or editorial notes:
 > Important insight or quote here. Gets solid 3px left accent bar + 5% single-color accent background (规范目标). No quotation marks.
 ```
 
-**规范目标 styling (DESIGN.md §7.6):**
+Article CSS already paints this (the older gradient rule in `post.css` is overridden):
+
 - Left: 3px solid `--accent`
-- Background: `--accent` 5% single color (no gradient)
-- Right: `--radius-md` rounded
-- Padding: `1.25rem 1.6rem`
-- Shadow: `--shadow-soft`
+- Background: 5% single-color `--accent` wash (no gradient)
+- Right radius 12px, padding `1.25rem 1.6rem`, `--shadow-soft`
+- No large quotation mark
 
-**现行:** 4px bar, 4%→2% gradient background, `--radius-lg`, `1.5rem 1.75rem` padding, no shadow.
-
-New content: write plain blockquotes as above; styling is CSS-controlled.
+Write plain blockquotes. Styling is CSS-controlled.
 
 ### Code Blocks
 
@@ -232,12 +230,7 @@ Tables must be **keyboard-accessible and horizontally scrollable**, never compre
 - Line-height: 1.6
 - Each column: min-width 6em, first/last columns `white-space: nowrap`
 
-**规范目标 styling:**
-- Outer: `1px --hairline`, `--shadow-soft`
-- Header: `--c-accent-700` text (not uppercase), `--c-accent-50` gradient background
-- Rows: no gridlines, even rows 3.5% `--accent` zebra
-
-**现行:** Outer `1px --border-color` + `--shadow-sm`, header uppercase with 6% `--accent` background, 1px gridlines between rows, even rows 2% `--accent` zebra.
+**Current styling** (refined `post.css`, which wins over older row-gridline rules): outer `1px --hairline` and `--shadow-soft`; header `--c-accent-700` (dark `--accent-light`), not uppercase, one hairline under the header; no row rules; even rows 3.5% `--accent` zebra.
 
 ### Separators
 
@@ -264,9 +257,10 @@ Tables must be **keyboard-accessible and horizontally scrollable**, never compre
 7. **Body:** H2 for chapters, H3 for sub-sections, mix lists/tables/code/images as needed
 8. **来源 (Sources) section:** H2, numbered list or table with dates and URLs
 9. **[Related articles]:** Auto-generated, max 4, 4-column grid (1 column mobile)
-10. **[Prev/Next navigation]:** 3-column grid with separator
-11. **[Share buttons]:** Circular platform buttons (X, Weibo, WeChat QR, Xiaohongshu, copy link)
-12. **Footer tags:** "标签：" prefix, `--bg-tertiary` pills with `--radius-xs`
+10. **[Prev/Next navigation]:** previous and next posts
+11. **Footer tags:** "标签：" prefix, `--bg-tertiary` pills with `--radius-xs`
+
+The article share bar (X / 微博 / 微信 / 小红书, `.share-btn`) was removed. Do not add it back.
 
 **Writing tips:**
 - Use H2 for chapters, H3 for sub-sections

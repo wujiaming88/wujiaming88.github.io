@@ -376,7 +376,6 @@ Use design system spacing with responsive overrides:
 **Examples:**
 - Mobile nav items: 44px min-height
 - Mobile hamburger button: 44×44px
-- Mobile share buttons: 44px circle (from 40px desktop)
 - Mobile back-to-top: 44px circle
 - Mobile code/table copy buttons: 44px square (always visible, not hover-only)
 
