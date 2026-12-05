@@ -616,28 +616,41 @@ img {
 }
 
 /* ============================================
-   页脚
+   页脚：≥769px 单行三栏；≤768px 两行
    ============================================ */
 .footer {
-  text-align: center;
-  padding: 40px 20px 48px;
-  font-size: 0.85rem;
+  margin-top: var(--sp-5);
+  padding-block: var(--sp-4);
   color: var(--text-tertiary);
-  border-top: 1px solid var(--border-color);
-  margin-top: 48px;
+  font-size: var(--fs-sm);
+  border-top: 1px solid var(--hairline);
 }
 
 .footer-content {
-  max-width: 1100px;
+  max-width: var(--container-wide);
   margin: 0 auto;
+  padding-inline: var(--sp-4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.footer-brandline {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-3);
+  min-width: 0;
+  max-width: 100%;
 }
 
 .footer-brand {
   display: flex;
   align-items: baseline;
-  justify-content: center;
   letter-spacing: -0.04em;
-  margin-bottom: 8px;
+  line-height: 1;
 }
 
 .fb-w {
@@ -645,17 +658,19 @@ img {
   font-size: 1.6rem;
   font-weight: 700;
   color: var(--text-heading);
+  letter-spacing: -0.02em;
 }
 
 .fb-dot {
   display: inline-block;
-  width: 5px;
-  height: 5px;
+  width: 6px;
+  height: 6px;
   background: var(--accent);
   border-radius: 50%;
   position: relative;
   top: -2px;
-  margin: 0 1px;
+  margin: 0 2px;
+  flex-shrink: 0;
 }
 
 .fb-ai {
@@ -663,47 +678,123 @@ img {
   font-size: 1.6rem;
   font-weight: 400;
   color: var(--text-secondary);
+  letter-spacing: 0.01em;
 }
 
 .footer-desc {
-  font-size: 0.78rem;
+  margin: 0;
+  font-size: var(--fs-xs);
+  font-weight: 600;
   color: var(--text-tertiary);
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  margin: 0 0 16px;
+  line-height: 1;
+}
+
+.footer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  column-gap: var(--sp-3);
+  row-gap: 0;
+  max-width: 100%;
 }
 
 .footer-links {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 8px;
-  margin-bottom: 16px;
-}
-
-.footer-links a {
-  color: var(--text-secondary);
-  text-decoration: none;
-  font-size: 0.85rem;
-  transition: color 0.2s;
-}
-
-.footer-links a:hover {
-  color: var(--accent);
-}
-
-.footer-sep {
-  color: var(--border-color);
-}
-
-.footer-copy {
-  font-size: 0.75rem;
-  color: var(--text-tertiary);
   margin: 0;
 }
 
-.footer a {
+.footer-links a {
   color: var(--accent);
+  text-decoration: none;
+  font-size: var(--fs-sm);
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding-inline: var(--sp-1);
+  border-radius: var(--radius-xs);
+  transition: color var(--dur-fast) var(--ease);
+}
+
+.footer-links a:hover {
+  color: var(--accent-light);
+}
+
+.footer-sep {
+  color: var(--text-tertiary);
+  margin-inline: var(--sp-1);
+  user-select: none;
+}
+
+.footer-copy {
+  margin: 0;
+  font-size: var(--fs-xs);
+  color: var(--text-tertiary);
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+@media (min-width: 769px) {
+  .footer {
+    padding-block: var(--sp-5);
+  }
+
+  .footer-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: var(--sp-4);
+    padding-inline: var(--sp-5);
+  }
+
+  .footer-brandline {
+    justify-self: start;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+  }
+
+  .footer-meta {
+    display: contents;
+  }
+
+  .footer-links {
+    justify-self: center;
+  }
+
+  .footer-links a {
+    min-width: 0;
+    min-height: 0;
+    padding: var(--sp-2);
+  }
+
+  .footer-sep {
+    margin-inline: 0;
+  }
+
+  .footer-copy {
+    justify-self: end;
+    text-align: right;
+  }
+}
+
+/* 返回顶部是 44px 圆，距右下各 24px。容器贴边时版权会落到按钮下面，
+   用间距 token 把文字让开，不挪动中间的链接。 */
+@media (max-width: 768px) {
+  .footer-content {
+    padding-right: calc(var(--sp-8) + var(--sp-6));
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1199px) {
+  .footer-copy {
+    margin-right: calc(var(--sp-8) + var(--sp-1));
+  }
 }
 
 /* 旧 footer 兼容 */

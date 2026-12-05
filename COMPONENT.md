@@ -382,13 +382,13 @@ nav.navbar
 
 ## 11. 页脚
 
-**结构**：`footer.footer` > `.footer-brand`（与导航同一套 W · ai）+ `.footer-desc` + `.footer-links` + `.footer-copy`。
+**结构**：`footer.footer` > `.footer-content`。≥769px 是一行，垂直居中：左 `.footer-brandline`（`.footer-brand` 的 W · ai，与导航同一套字标，加 `.footer-desc`），中 `nav.footer-links`，右 `.footer-copy`。≤768px 收成两行：第一行字标与眉标，第二行 `.footer-meta`（链接与版权并排）。不是四行居中堆叠。
 
 **文案**：描述「Deep Tech Research」。链接：GitHub（`https://github.com/wujiaming88`，新窗口）、关于、RSS（`/feed.xml`），中间用 `·`。版权「© {年} W.ai」。
 
-**状态**：无展开。链接悬停转主色。没有「分享」入口。
+**状态**：无展开。链接默认主色，悬停转为 `--accent-light`。顶部分隔是 1px `--hairline`。上方外边距 `--sp-5`（24px）；上下内边距窄屏 `--sp-4`（16px）、桌面 `--sp-5`（24px）。行内间距 `--sp-2` / `--sp-3`。窄屏右侧内边距为 `--sp-8` + `--sp-6`（80px），769–1199px 时版权再右移 `--sp-8` + `--sp-1`，避开右下角 44px 的返回顶部。没有「分享」入口，也不加社交图标。
 
-**无障碍**：GitHub 使用 `target="_blank"`，模板没有额外的「新窗口」提示。
+**无障碍**：链接区是 `nav`，`aria-label="页脚"`。GitHub 使用 `target="_blank"` 与 `rel="noopener noreferrer"`，模板没有额外的「新窗口」提示。≤768px 时每个链接热区至少 44×44px，热区之间至少 8px。
 
 ---
 

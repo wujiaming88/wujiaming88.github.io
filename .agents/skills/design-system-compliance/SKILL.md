@@ -80,7 +80,7 @@ All colors, fonts, spacing, radii, and shadows come from CSS custom properties i
 | `--sp-5` | 1.5rem (24px) | Code block horizontal padding, medium block spacing |
 | `--sp-6` | 2rem (32px) | Code block vertical margin, large block spacing |
 | `--sp-7` | 2.5rem (40px) | Reserved |
-| `--sp-8` | 3rem (48px) | Article header top margin, footer padding |
+| `--sp-8` | 3rem (48px) | Article header top margin. Footer uses `--sp-4` / `--sp-5`, not `--sp-8` |
 
 **Rule:** Only use multiples of 4px. No 3px, 5px, 7px, or 13px values.
 
