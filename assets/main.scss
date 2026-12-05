@@ -882,6 +882,35 @@ html *:not(pre):not(code):not(img):not(video):not(canvas):not(svg):not(pre *) {
 }
 
 /* ============================================
+   无障碍：全局键盘焦点样式（DESIGN.md §13.3 item 9）
+   ============================================ */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-xs, 4px);
+}
+
+/* 跳转到正文链接（DESIGN.md §13.3 item 9） */
+.skip-to-content {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: var(--accent);
+  color: #fff;
+  padding: 8px 16px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border-radius: 0 0 var(--radius-sm) 0;
+  z-index: 10000;
+  transition: top 0.3s;
+}
+
+.skip-to-content:focus {
+  top: 0;
+}
+
+/* ============================================
    无障碍：动效降级（尊重系统"减少动态效果"偏好）
    ============================================ */
 @media (prefers-reduced-motion: reduce) {

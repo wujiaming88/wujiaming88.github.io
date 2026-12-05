@@ -13,7 +13,7 @@ layout: default
 <nav class="post-toc" id="post-toc" aria-label="目录">
   <button type="button" class="toc-header" id="toc-toggle" onclick="toggleToc()"
           aria-expanded="true" aria-controls="toc-body" aria-label="折叠目录">
-    <span class="toc-title">本页内容</span>
+    <span class="toc-title">{{ page.toc_label | default: "本页内容" }}</span>
     <span class="toc-chevron" aria-hidden="true"></span>
   </button>
   <div class="toc-progress"><div class="toc-progress-bar" id="toc-progress-bar"></div></div>

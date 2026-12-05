@@ -5,6 +5,9 @@
 <html lang="{{ page.lang | default: site.lang | default: "zh-CN" }}">
 {% include head.html %}
 <body class="{% if page.url == '/' %}home-page{% endif %}">
+    <!-- 跳转到正文（无障碍） -->
+    <a href="#main-content" class="skip-to-content">跳转到正文</a>
+    
     <!-- 导航栏 -->
     {%- assign in_articles = false -%}{%- if page.url contains '/articles/' -%}{%- assign in_articles = true -%}{%- endif -%}
     {%- assign in_weekly = false -%}{%- if page.url contains '/weekly/' -%}{%- assign in_weekly = true -%}{%- endif -%}
@@ -69,7 +72,7 @@
     </nav>
 
     <!-- 主内容区 -->
-    <main class="main-content">
+    <main class="main-content" id="main-content">
         <div class="container">
             {{ content }}
         </div>

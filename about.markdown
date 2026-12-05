@@ -250,7 +250,7 @@ permalink: /about/
         <div class="about-logo">
             <span class="al-w">W</span><span class="al-dot"></span><span class="al-ai">ai</span>
         </div>
-        <p>探索 AI 技术 · 记录深度研究</p>
+        <p>探索 AI 前沿 · 记录工程实践</p>
     </section>
 
     <section class="about-section">

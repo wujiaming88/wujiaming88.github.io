@@ -854,7 +854,7 @@ article.post .post-content figcaption,
 @media (max-width: 375px) {
   article.post .post-content,
   .post-content {
-    font-size: 15px;
+    font-size: 16px;  /* DESIGN.md §13.3 item 8: 保持 16px 而非降至 15px */
   }
 
   article.post .post-header h1,
@@ -1021,11 +1021,11 @@ article.post .post-content figcaption,
 /* ============================================================
    ✨ 文章详情·精致升级层 (2026-06-18)
    精致 = 细节密度 + 精雕节奏 + 层次质感（非做减法）
-   本层置于文件末尾，覆盖前述基础规则
+   本层置于文件末尾，使用更高优先级的选择器覆盖前述基础规则
    ============================================================ */
 
 /* —— 1. 正文排版：更舒展、更顺眼的中英文混排 —— */
-.post-content {
+article.post .post-content {
   font-size: var(--fs-base);
   line-height: 1.85;
   letter-spacing: 0.01em;
@@ -1033,21 +1033,21 @@ article.post .post-content figcaption,
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
-.post-content p { margin-bottom: 1.35rem; }
-.post-content > p:first-of-type {
+article.post .post-content p { margin-bottom: 1.35rem; }
+article.post .post-content > p:first-of-type {
   font-size: 1.08em;
   line-height: 1.8;
   color: var(--text-heading);
 }
 /* 段落首字母不下沉，但首段左侧加一道极细 accent 引导线 */
-.post-content > p:first-of-type {
+article.post .post-content > p:first-of-type {
   position: static;
   padding-left: 0;
 }
-.post-content > p:first-of-type::before { content: none; }
+article.post .post-content > p:first-of-type::before { content: none; }
 
 /* —— 2. 标题：干净克制（去渐变方点/柔光/渐变描边，老板反馈太花）—— */
-.post-content h2 {
+article.post .post-content h2 {
   font-size: 1.5rem;
   margin: 2.6rem 0 1rem;
   padding-left: 0;
@@ -1055,26 +1055,27 @@ article.post .post-content figcaption,
   position: relative;
   letter-spacing: -0.015em;
 }
-.post-content h2::before { content: none; }
-.post-content h2::after { content: none; }
-.post-content h3 {
+article.post .post-content h2::before { content: none; }
+article.post .post-content h2::after { content: none; }
+article.post .post-content h3 {
   font-size: 1.22rem;
   margin: 1.9rem 0 0.7rem;
   padding-left: 0;
   border-left: none;
   border-radius: 0;
 }
-.post-content h1 {
+article.post .post-content h1 {
   border-bottom: 1px solid var(--hairline);
   border-image: none;
   padding-bottom: 0.5rem;
 }
 
 /* 标题锚点滑动偏移 */
-.post-content h2, .post-content h3 { scroll-margin-top: 90px; }
+article.post .post-content h2, 
+article.post .post-content h3 { scroll-margin-top: 90px; }
 
 /* —— 3. 链接：精致的渐显下划线动效 —— */
-.post-content a {
+article.post .post-content a {
   background-image: linear-gradient(var(--accent), var(--accent));
   background-size: 0% 1.5px;
   background-repeat: no-repeat;
@@ -1082,13 +1083,13 @@ article.post .post-content figcaption,
   border-bottom: none;
   transition: background-size 0.3s cubic-bezier(0.4,0,0.2,1), color 0.2s;
 }
-.post-content a:hover {
+article.post .post-content a:hover {
   background-size: 100% 1.5px;
   border-bottom: none;
 }
 
 /* —— 4. 行内代码：更精致的胶囊 —— */
-.post-content code:not(pre code) {
+article.post .post-content code:not(pre code) {
   background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 8%, transparent), color-mix(in srgb, var(--accent) 5%, transparent));
   border: 1px solid color-mix(in srgb, var(--accent) 16%, transparent);
   padding: 0.12rem 0.45rem;
@@ -1097,15 +1098,15 @@ article.post .post-content figcaption,
 }
 
 /* —— 5. 代码块：柔和分层阴影 + 顶部三色点（macOS 窗口感） —— */
-.post-content pre {
+article.post .post-content pre {
   box-shadow: var(--shadow-float);
   border: 1px solid rgba(255,255,255,0.06);
   padding-top: 1.5rem;
 }
-.post-content pre::before { content: none; }
+article.post .post-content pre::before { content: none; }
 
 /* —— 6. 引用块：精致左栏 + 柔光，去掉廉价大引号 —— */
-.post-content blockquote {
+article.post .post-content blockquote {
   /* 净化：单色主色柔光底 + 实色左栏，去 accent→cyan 双色渐变 */
   background: color-mix(in srgb, var(--accent) 5%, transparent);
   border-left: 3px solid var(--accent);
@@ -1113,17 +1114,14 @@ article.post .post-content figcaption,
   box-shadow: var(--shadow-soft);
   padding: 1.25rem 1.6rem;
 }
-.post-content blockquote::before { display: none; }
+article.post .post-content blockquote::before { display: none; }
 
-/* —— 7. 表格：精致层 ——
-   注：th/table 的这批 `.post-content xxx`(0,1,1) 精修声明会被文件前部
-   `article.post .post-content xxx`(0,2,2) 基础规则整体覆盖（全站 .post-content
-   均在 article.post 内），属死规则，已删除以收敛覆盖战。仅保留真正生效的新增声明。*/
-.post-content tr:last-child td { border-bottom: none; }
-.post-content tbody tr { transition: background 0.15s; }
+/* —— 7. 表格：精致层 —— */
+article.post .post-content tr:last-child td { border-bottom: none; }
+article.post .post-content tbody tr { transition: background 0.15s; }
 
 /* —— 8. 图片/封面：柔和分层阴影 + 描边 —— */
-.post-content img {
+article.post .post-content img {
   box-shadow: 0 1px 3px color-mix(in srgb, var(--text-heading) 6%, transparent);
   border: 1px solid var(--border-light);
 }
@@ -1136,13 +1134,14 @@ article.post .post-content figcaption,
    原 hr::after 早已 content:none 为死代码）—— */
 
 /* —— 10. 标题分割线下的标题区 + 标签精修 —— */
-.post-header h1, .post-header .post-title { letter-spacing: -0.025em; }
-.post-header .post-tags span {
+article.post .post-header h1, 
+article.post .post-header .post-title { letter-spacing: -0.025em; }
+article.post .post-header .post-tags span {
   background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 10%, transparent), color-mix(in srgb, var(--accent) 5%, transparent));
   border: 1px solid color-mix(in srgb, var(--accent) 18%, transparent);
   transition: all 0.2s;
 }
-.post-header .post-tags span:hover {
+article.post .post-header .post-tags span:hover {
   background: var(--accent);
   color: #fff;
   transform: translateY(-1px);
@@ -1150,12 +1149,12 @@ article.post .post-content figcaption,
 }
 
 /* —— 11. 选中高亮色（精致细节）—— */
-.post-content ::selection { background: color-mix(in srgb, var(--accent) 18%, transparent); }
+article.post .post-content ::selection { background: color-mix(in srgb, var(--accent) 18%, transparent); }
 
 /* —— 12. 列表标记精修 —— */
-.post-content ul > li::marker { color: var(--accent); }
-.post-content ol > li::marker { color: var(--accent); font-weight: 700; }
-.post-content li { margin-bottom: 0.55rem; }
+article.post .post-content ul > li::marker { color: var(--accent); }
+article.post .post-content ol > li::marker { color: var(--accent); font-weight: 700; }
+article.post .post-content li { margin-bottom: 0.55rem; }
 
 /* —— 13. 卡片类区块统一柔和阴影 —— */
 .post-bottom-section,
@@ -1171,17 +1170,18 @@ article.post .post-content figcaption,
 html { scroll-behavior: smooth; }
 
 @media (max-width: 768px) {
-  .post-content { font-size: 16px; line-height: 1.8; }
-  .post-content h2 { font-size: 1.32rem; }
+  article.post .post-content { font-size: 16px; line-height: 1.8; }
+  article.post .post-content h2 { font-size: 1.32rem; }
 }
 
 /* ============================================================
    ✨ 标准风格模版 · 全站精修补丁 (2026-06-18 P2)
    依据老板三条要求：表格防挤压 / 减少线条 / 少用徽章
+   使用更高优先级选择器以覆盖前述基础规则
    ============================================================ */
 
 /* —— A. 表格自适应：原生 auto 列宽，内容多的列自动占更多宽度 —— */
-.post-content table {
+article.post .post-content table {
   display: table;          /* 恢复原生表格布局，让浏览器智能分配列宽 */
   table-layout: auto;      /* 关键：按内容自动分配——文本多的列自动变宽 */
   width: 100%;             /* 撑满容器，消除右侧空白 */
@@ -1190,8 +1190,8 @@ html { scroll-behavior: smooth; }
   border-spacing: 0;
   scrollbar-width: thin;
 }
-.post-content th,
-.post-content td {
+article.post .post-content th,
+article.post .post-content td {
   white-space: normal;      /* 允许换行，但交给 auto 布局决定何时换 */
   overflow-wrap: break-word;
   word-break: normal;       /* 不强制断词，避免汉字/短词被零碎切割 */
@@ -1202,25 +1202,25 @@ html { scroll-behavior: smooth; }
    渲染后所有表格均被 JS 包进 .table-copy-scroll，横向滚动由该容器独家负责
    （见本文件末尾 v3 段与 post_styles.html 的移动端规则）。 */
 /* 表格滚动条更精致 */
-.post-content table::-webkit-scrollbar { height: 6px; }
-.post-content table::-webkit-scrollbar-thumb {
+article.post .post-content table::-webkit-scrollbar { height: 6px; }
+article.post .post-content table::-webkit-scrollbar-thumb {
   background: var(--c-accent-200); border-radius: 3px;
 }
 
 /* —— B. 减少线条：去掉密集横线，改"斑马底 + 极淡分隔" —— */
-.post-content td { border-bottom: none; }              /* 去掉每行下横线 */
-.post-content tbody tr:nth-child(even) td {
+article.post .post-content td { border-bottom: none; }              /* 去掉每行下横线 */
+article.post .post-content tbody tr:nth-child(even) td {
   background: color-mix(in srgb, var(--accent) 3.5%, transparent);                  /* 斑马底替代横线 */
 }
-.post-content tbody tr:nth-child(odd) td { background: transparent; }
-.post-content th {
+article.post .post-content tbody tr:nth-child(odd) td { background: transparent; }
+article.post .post-content th {
   border-bottom: 1px solid var(--hairline);            /* 仅表头一条极淡线 */
   background: linear-gradient(180deg, var(--c-accent-50), transparent);
   color: var(--c-accent-700);
   text-transform: none;                                /* 去大写，更柔和 */
   letter-spacing: 0;
 }
-.post-content table { border: 1px solid var(--hairline); box-shadow: var(--shadow-soft); }
+article.post .post-content table { border: 1px solid var(--hairline); box-shadow: var(--shadow-soft); }
 
 /* h2 下方横线已全站移除 */
 .post-content h2::after { content: none; background: none; }
@@ -1283,7 +1283,7 @@ article.post .post-content hr::after,
 }
 
 /* 2) 容器内 table：原生布局，按内容撑宽（超出容器 → 触发滚动）*/
-.post-content .table-copy-scroll > table {
+article.post .post-content .table-copy-scroll > table {
   display: table;
   width: auto;            /* 按内容撑开，不再被 100% 压缩 */
   min-width: 100%;        /* 内容少时也撑满 */
@@ -1293,8 +1293,8 @@ article.post .post-content hr::after,
 }
 
 /* 3) 单元格断行：中文按整体/词换行，绝不逐字竖排 */
-.post-content .table-copy-scroll th,
-.post-content .table-copy-scroll td {
+article.post .post-content .table-copy-scroll th,
+article.post .post-content .table-copy-scroll td {
   white-space: normal;
   overflow-wrap: normal;      /* 不在任意字符断，避免逐字 */
   word-break: keep-all;       /* CJK 不按单字断 */
@@ -1305,16 +1305,16 @@ article.post .post-content hr::after,
 }
 
 /* 4) 首列(主体名)不换行作锚点；末列(评级星)不换行 */
-.post-content .table-copy-scroll td:first-child,
-.post-content .table-copy-scroll th:first-child {
+article.post .post-content .table-copy-scroll td:first-child,
+article.post .post-content .table-copy-scroll th:first-child {
   white-space: nowrap; font-weight: 600;
 }
-.post-content .table-copy-scroll td:last-child { white-space: nowrap; }
+article.post .post-content .table-copy-scroll td:last-child { white-space: nowrap; }
 
 /* 5) 手机端微调 */
 @media (max-width: 768px) {
-  .post-content .table-copy-scroll th,
-  .post-content .table-copy-scroll td {
+  article.post .post-content .table-copy-scroll th,
+  article.post .post-content .table-copy-scroll td {
     font-size: 0.86rem; padding: 0.55rem 0.7rem; min-width: 6.5em;
   }
 }
