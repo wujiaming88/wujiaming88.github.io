@@ -9,9 +9,18 @@ layout: default
   <p class="error-desc">抱歉，您访问的页面不存在或已被移动。不妨从下面继续探索 👇</p>
 
   <div class="error-actions">
-    <a href="{{ '/' | relative_url }}" class="error-btn error-btn--primary">🏠 返回首页</a>
-    <a href="{{ '/articles/' | relative_url }}" class="error-btn">📚 全部文章</a>
-    <button type="button" class="error-btn" onclick="if(window.openSearchModal){openSearchModal()}else{location.href='{{ '/' | relative_url }}'}">🔍 搜索文章</button>
+    <a href="{{ '/' | relative_url }}" class="error-btn error-btn--primary">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      返回首页
+    </a>
+    <a href="{{ '/articles/' | relative_url }}" class="error-btn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      全部文章
+    </a>
+    <button type="button" class="error-btn" onclick="if(window.openSearchModal){openSearchModal()}else{location.href='{{ '/' | relative_url }}'}">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      搜索文章
+    </button>
   </div>
 
   <div class="error-recent">
@@ -42,10 +51,7 @@ layout: default
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.04em;
-  background: linear-gradient(135deg, var(--accent), var(--accent-light), var(--accent-cyan));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: var(--accent);  /* 移除渐变，使用纯主色 */
   margin-bottom: 0.5rem;
 }
 .error-title {
@@ -90,7 +96,7 @@ layout: default
   transform: translateY(-2px);
 }
 .error-btn--primary {
-  background: linear-gradient(135deg, var(--accent), var(--accent-light));
+  background: var(--accent);  /* 移除渐变，使用纯主色 */
   color: #fff;
   border-color: transparent;
   box-shadow: 0 4px 14px color-mix(in srgb, var(--accent) 25%, transparent);

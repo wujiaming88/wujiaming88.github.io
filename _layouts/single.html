@@ -69,7 +69,10 @@ layout: default
   <!-- 相似文章推荐（共享tag最多 > 同category）-->
   {% if page.tags or page.categories %}
   <div class="related-posts post-bottom-section">
-    <h3>📖 相关阅读</h3>
+    <h3 style="display:flex;align-items:center;gap:0.5rem;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      相关阅读
+    </h3>
     {% assign related_posts = '' | split: '' %}
 
     {%- comment -%} 1) 共享 tag 的文章 {%- endcomment -%}

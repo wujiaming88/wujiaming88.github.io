@@ -118,8 +118,8 @@ article.post .post-header .post-tags span {
 /* ==================== */
 article.post .post-content,
 .post-content {
-  /* 正文行长约束在 ~46em（DESIGN.md 规范），给长文舒适的阅读测量 */
-  max-width: 46em;
+  /* 正文行长缩窄至 40em（约 660px，每行约 40 个汉字），提升长文可读性 */
+  max-width: 40em;
   margin: 0 auto;
   font-size: 16.5px;   /* DESIGN.md: --fs-base 16.5px */
   line-height: 1.85;   /* DESIGN.md: 长文呼吸感 1.85 */
@@ -1219,6 +1219,11 @@ article.post .post-content th {
   color: var(--c-accent-700);
   text-transform: none;                                /* 去大写，更柔和 */
   letter-spacing: 0;
+}
+
+/* 深色主题：表头文字改用 accent-light 以满足对比度 ≥ 4.5:1 */
+[data-theme="dark"] article.post .post-content th {
+  color: var(--accent-light);
 }
 article.post .post-content table { border: 1px solid var(--hairline); box-shadow: var(--shadow-soft); }
 
