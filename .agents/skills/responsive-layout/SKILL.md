@@ -366,7 +366,7 @@ Use design system spacing with responsive overrides:
 
 - **Article TOC:** ≥1200px fixed left, <1200px below cover
 - **Homepage weekly sidebar:** ≥860px beside lead card, <860px stacked below
-- **Footer columns:** ≥769px multi-column, <769px single stack
+- **Footer:** ≥769px one horizontal row (brand + tagline, links, copyright); ≤768px two compact rows. Touch link targets ≥44×44px
 
 ### Touch Targets (DESIGN.md §9.3 & §10)
 
