@@ -497,23 +497,6 @@ article.post .post-content figcaption,
 .post-nav-item a:hover { background: var(--bg-tertiary); }
 .post-nav-item a:hover .post-nav-title { color: var(--accent); }
 
-/* 分享区域 */
-.share-section {
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 0.55rem 0.9rem;
-}
-
-.share-label {
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  color: var(--text-tertiary);
-}
 
 /* 相似文章 */
 .related-posts {
@@ -917,106 +900,6 @@ article.post .post-content figcaption,
   box-shadow: 0 0 6px color-mix(in srgb, var(--accent) 40%, transparent);
 }
 
-/* ============================================
-   分享按钮 + 二维码弹窗（从 single.html 内联抽离）
-   ============================================ */
-.share-row {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-}
-
-/* 圆形图标按钮：默认素净描边，hover 柔和点亮品牌色 */
-.share-btn {
-  --brand: var(--accent);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  padding: 0;
-  border: 1px solid var(--border-color);
-  border-radius: 50%;
-  background: var(--bg-card);
-  color: var(--text-heading);
-  cursor: pointer;
-  font-family: inherit;
-  transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-}
-.share-btn svg { display: block; }
-.share-btn:hover {
-  background: var(--brand);
-  border-color: var(--brand);
-  color: #fff;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px color-mix(in srgb, var(--brand) 35%, transparent);
-}
-.share-btn:active { transform: translateY(0); }
-.share-btn:focus-visible {
-  outline: 2px solid var(--brand);
-  outline-offset: 2px;
-}
-.share-btn[data-brand="x"]      { --brand: #111; }
-.share-btn[data-brand="weibo"]  { --brand: #e6162d; }
-.share-btn[data-brand="wechat"] { --brand: #07c160; }
-.share-btn[data-brand="xhs"]    { --brand: #ff2442; }
-.share-btn[data-brand="copy"]   { --brand: var(--accent); }
-[data-theme="dark"] .share-btn[data-brand="x"]:hover { background: #e4e4e7; border-color: #e4e4e7; color: #111; }
-
-/* 小红书用官方“小红书”字标（完整词标需要宽度才清晰，故做成与圆按钮同高的胶囊）*/
-.share-btn[data-brand="xhs"] {
-  width: auto;
-  border-radius: 20px;
-  padding: 0 0.7rem;
-}
-.share-btn[data-brand="xhs"] svg { width: 34px; height: 20px; }
-
-/* 小红书弹窗里的主 CTA（保留填色强调） */
-.xhs-copy-cta {
-  margin-top: 1rem;
-  padding: 0.6rem 1.2rem;
-  border: none;
-  border-radius: 8px;
-  background: #ff2442;
-  color: #fff;
-  cursor: pointer;
-  font-size: 0.88rem;
-  font-weight: 500;
-  font-family: inherit;
-  transition: opacity 0.18s ease;
-}
-.xhs-copy-cta:hover { opacity: 0.9; }
-.wx-modal {
-  display: none; position: fixed; inset: 0; z-index: 2000;
-  background: rgba(0,0,0,0.55); align-items: center; justify-content: center;
-}
-.wx-modal.show { display: flex; }
-.wx-modal-box {
-  background: var(--bg-card); color: var(--text-primary);
-  padding: 1.75rem 2rem; border-radius: 14px; text-align: center;
-  position: relative; max-width: 300px; box-shadow: 0 12px 40px rgba(0,0,0,0.3);
-  border: 1px solid var(--border-color);
-}
-.wx-modal-box h3 { margin: 0 0 1rem; font-size: 1.05rem; color: var(--text-heading); }
-.wx-modal-box p { margin: 1rem 0 0; font-size: 0.82rem; color: var(--text-secondary); line-height: 1.6; }
-.wx-modal-close {
-  position: absolute; top: 8px; right: 14px; font-size: 24px;
-  cursor: pointer; color: var(--text-secondary); line-height: 1;
-}
-#wechat-qrcode, #xhs-qrcode { display: flex; justify-content: center; }
-/* 暗色主题下二维码默认透明会黑底黑码扫不出，强制白底 */
-#wechat-qrcode img, #xhs-qrcode img,
-#wechat-qrcode svg, #xhs-qrcode svg { background: #fff; padding: 6px; border-radius: 8px; }
-
-/* 移动端：触摸点击区 + 居中换行 */
-@media (max-width: 768px) {
-  .share-section { gap: 0.5rem 0.75rem; padding: 1.25rem 1rem; }
-  .share-btn { width: 44px; height: 44px; }
-  .share-btn[data-brand="xhs"] { width: auto; height: 44px; padding: 0 0.85rem; }
-  .xhs-copy-cta { min-height: 44px; }
-}
 
 /* ============================================================
    ✨ 文章详情·精致升级层 (2026-06-18)
@@ -1235,7 +1118,6 @@ article.post .post-content table { border: 1px solid var(--hairline); box-shadow
 .post-bottom-section,
 .related-post-card,
 .post-nav,
-.share-section,
 .related-posts { border-color: var(--hairline) !important; }
 
 /* —— C. 少用徽章：正文头部只留"阅读时长"，难度/阅读量徽章弱化 —— */
