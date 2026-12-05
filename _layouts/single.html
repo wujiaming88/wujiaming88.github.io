@@ -8,8 +8,11 @@ layout: default
 <div class="reading-progress" aria-hidden="true"><div class="reading-progress-bar" id="reading-progress-bar"></div></div>
 <script src="{{ '/assets/js/reading-progress.js' | relative_url }}" defer></script>
 
-<!-- 左侧固定目录 -->
+<!-- 目录与正文同一包裹层：该层在 </main> 内、页脚之前结束。
+     桌面端目录 sticky 在这条栏里，滚到底时跟着栏一起离开，不会盖住页脚。 -->
+<div class="post-layout">
 {% unless page.toc == false %}
+<div class="post-toc-slot">
 <nav class="post-toc" id="post-toc" aria-label="目录">
   <button type="button" class="toc-header" id="toc-toggle" onclick="toggleToc()"
           aria-expanded="true" aria-controls="toc-body" aria-label="折叠目录">
@@ -19,6 +22,7 @@ layout: default
   <div class="toc-progress"><div class="toc-progress-bar" id="toc-progress-bar"></div></div>
   <div class="toc-body" id="toc-body"></div>
 </nav>
+</div>
 {% endunless %}
 
 <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
@@ -110,7 +114,7 @@ layout: default
             {% if post.categories %}
             <span class="related-post-category">{{ post.categories | first }}</span>
             {% endif %}
-            <span>{{ post.date | date: '%Y/%m/%d' }}</span>
+            <time class="related-post-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y/%m/%d' }}</time>
           </div>
         </a>
         {% assign related_count = related_count | plus: 1 %}
@@ -161,6 +165,7 @@ layout: default
   {% endif %}
 
 </article>
+</div>
 
 
 <script>
@@ -174,6 +179,7 @@ layout: default
     function placeTocForViewport() {
         var isMobile = window.matchMedia('(max-width: 1199px)').matches;
         var article = document.querySelector('article.post');
+        var slot = document.querySelector('.post-toc-slot');
         if (!article) return;
         if (isMobile) {
             var cover = article.querySelector('.post-cover');
@@ -181,11 +187,8 @@ layout: default
             if (anchor && tocNav.previousElementSibling !== anchor) {
                 anchor.insertAdjacentElement('afterend', tocNav);
             }
-        } else {
-            // 桌面端：恢复为 article 之前的固定左侧目录
-            if (article.parentNode && tocNav.nextElementSibling !== article) {
-                article.parentNode.insertBefore(tocNav, article);
-            }
+        } else if (slot && tocNav.parentNode !== slot) {
+            slot.appendChild(tocNav);
         }
     }
     placeTocForViewport();
