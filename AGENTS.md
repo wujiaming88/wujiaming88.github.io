@@ -8,24 +8,25 @@ This file provides guidance for AI coding agents working on the W.ai blog reposi
 
 ## Design System
 
-**Single Source of Truth:** [`style-guide.md`](style-guide.md)
+**Single Source of Truth:** [`DESIGN.md`](DESIGN.md)
 
 This file defines ALL visual and content standards for the blog. When working on any visual, front-end, or content-related changes, refer to this document.
 
-Key principles:
-- **Color palette:** Indigo-based with eye-friendly beige
-- **Typography:** 16.5px base, 1.85 line-height
-- **Components:** macOS-style code blocks, horizontal-scroll tables, gradient-accented blockquotes
+Key principles from DESIGN.md:
+- **Color palette:** Indigo-based with eye-friendly beige (`#f8f7f4`)
+- **Typography:** 16.5px base (`--fs-base`), 1.85 line-height for long-form content
+- **Components:** Code blocks with horizontal scroll, tables with zebra striping, solid-bar blockquotes
 - **Content standards:** Local images only, standardized front matter, minimal badges
+- **No decorative gradients:** Gradients are forbidden in UI/UX; use solid colors and design system tokens
 
 ## Agent Skills
 
-UI/UX guidance is available as local skills under `.agents/skills/`:
+UI/UX guidance is available as local skills under `.agents/skills/`. These skills operationalize `DESIGN.md` for specific workflows:
 
 ### Available Skills
 
 1. **[design-system-compliance](.agents/skills/design-system-compliance/SKILL.md)**  
-   Enforce strict adherence to the design system when making visual or front-end changes.
+   Enforce strict adherence to the design system (DESIGN.md) when making visual or front-end changes.
 
 2. **[visual-content-creation](.agents/skills/visual-content-creation/SKILL.md)**  
    Guidelines for creating visually consistent blog posts, weekly reports, and pages.
@@ -39,6 +40,8 @@ UI/UX guidance is available as local skills under `.agents/skills/`:
 - **Before creating content:** Load `visual-content-creation`
 - **Before CSS/styling work:** Load `design-system-compliance` and `responsive-layout`
 - **When fixing mobile issues:** Load `responsive-layout`
+
+**Note:** Skills reference and apply `DESIGN.md` operationally. For detailed design specs (tokens, breakpoints, component styles), consult `DESIGN.md` directly.
 
 ## Development Workflow
 
@@ -71,8 +74,8 @@ UI/UX guidance is available as local skills under `.agents/skills/`:
 ### Design Changes
 
 - CSS modifications must use design system tokens
-- Test responsive behavior at: 320px, 768px, 1024px viewports
-- Validate against `style-guide.md` before committing
+- Test responsive behavior at: ≤568px, 569-768px, 769-1199px, ≥1200px viewports
+- Validate against `DESIGN.md` before committing
 - Run Jekyll build to catch errors
 
 ### Pull Request Standards
@@ -122,7 +125,7 @@ wujiaming88.github.io/
 ├── _includes/            # Reusable components
 ├── assets/
 │   └── images/posts/     # Post images (local only)
-├── style-guide.md        # Design system source of truth
+├── DESIGN.md             # Design system source of truth
 ├── _config.yml           # Jekyll configuration
 └── AGENTS.md             # This file
 ```
@@ -138,10 +141,11 @@ wujiaming88.github.io/
 - Break table horizontal scroll behavior
 - Violate front matter standards
 - Skip responsive testing
+- Add decorative gradients (forbidden per DESIGN.md)
 
 ### Always Do
 - Load relevant skills before starting work
-- Reference `style-guide.md` for visual decisions
+- Reference `DESIGN.md` for visual decisions
 - Test Jekyll build locally (exit code 0)
 - Use design system tokens for colors/spacing/typography
 - Store images locally with date prefixes
@@ -159,7 +163,7 @@ wujiaming88.github.io/
 
 ## Resources
 
-- **Design system:** `style-guide.md`
+- **Design system:** `DESIGN.md`
 - **Skills directory:** `.agents/skills/`
 - **Jekyll docs:** https://jekyllrb.com/docs/
 - **GitHub Pages:** https://docs.github.com/en/pages
@@ -167,11 +171,11 @@ wujiaming88.github.io/
 ## Questions?
 
 When uncertain about a visual or content decision:
-1. Check `style-guide.md` first
+1. Check `DESIGN.md` first
 2. Load relevant skill from `.agents/skills/`
 3. Review similar existing content in `_posts/`
 4. Test locally before committing
 
 ---
 
-**Remember:** `style-guide.md` is the final arbiter for all design decisions. When rendered output doesn't match the style guide, the implementation is incorrect.
+**Remember:** `DESIGN.md` is the final arbiter for all design decisions. When rendered output doesn't match the design spec, the implementation is incorrect.

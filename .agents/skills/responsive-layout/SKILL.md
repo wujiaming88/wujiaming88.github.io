@@ -1,320 +1,501 @@
+---
+name: W.ai Responsive Layout
+description: Ensure all UI components and pages work flawlessly across devices. Mobile-first responsive design patterns, breakpoint management, and testing for W.ai blog.
+---
+
 # Responsive Layout
 
-**Name:** W.ai Blog Responsive Layout  
-**Description:** Ensure all UI components and pages work flawlessly across devices. This skill covers mobile-first design, breakpoint management, and responsive patterns specific to W.ai blog.
+## Purpose
 
-## When to Use This Skill
+This skill ensures all UI and content work correctly on every screen size, following W.ai's mobile-first responsive design principles (DESIGN.md §9). Use it when modifying CSS, layouts, or testing across devices.
 
-Use this skill when:
+## When to Use
+
 - Modifying CSS or layout templates
 - Adding new components or UI elements
 - Fixing mobile display issues
 - Working with tables, images, or wide content
 - Testing across different viewport sizes
+- Reviewing responsive behavior before committing
 
-## Responsive Design Philosophy
+## Responsive Design Philosophy (DESIGN.md §9.3)
 
-W.ai blog follows a **mobile-first, content-focused** approach:
-- Prioritize readability on all screen sizes
-- Never truncate or hide content to "fit" layout
-- Allow horizontal scrolling for tables and code blocks
-- Maintain visual hierarchy across breakpoints
-- Preserve design system tokens (spacing, typography) on all devices
+W.ai follows **mobile-first, content-focused** responsive design:
 
-## Breakpoint Standards
+1. **Prioritize readability** at all screen sizes
+2. **Never truncate or hide content** to "fit" layout
+3. **Allow horizontal scrolling** for tables and code blocks (in containers, not page-wide)
+4. **Maintain visual hierarchy** across breakpoints
+5. **Preserve design system tokens** (spacing, typography) on all devices
+6. **Touch-friendly interactions** on mobile (44px targets, 8px spacing)
 
-### Core Breakpoints
+## Breakpoint Standards (DESIGN.md §9.1)
 
-```css
-/* Mobile First Base: 320px+ */
-/* Default styles apply here */
+W.ai uses **four breakpoints**. All new CSS must follow these:
 
-/* Tablet: 768px+ */
-@media (min-width: 768px) {
-  /* Tablet adjustments */
-}
+| Breakpoint | Width | Key Changes |
+|------------|-------|-------------|
+| **Wide desktop** | ≥1200px | Fixed left TOC (232px wide, 20px from left); homepage container 1320px; weekly板 is "lead + sidebar + 3-column row" |
+| **Small desktop / tablet landscape** | 769–1199px | TOC moves below cover as collapsible card; ≤980px article Bento → 2-column; ≤860px weekly板 → single-column row cards |
+| **Tablet portrait / phone landscape** | 569–768px | Hamburger menu; all cards stack vertically; featured card → vertical; search box hides `⌘K` hint |
+| **Phone** | ≤568px | Series导览卡 → 1 column; body text 16px / line-height 1.8; ≤375px body 15px (will be fixed to 16px), article title 1.625rem |
 
-/* Desktop: 1024px+ */
-@media (min-width: 1024px) {
-  /* Desktop layout */
-}
+**Legacy values to avoid:** 1180px, 980px, 860px, 560px, 375px are scattered in current code. Refactors should consolidate to the four main breakpoints above.
 
-/* Large Desktop: 1440px+ */
-@media (min-width: 1440px) {
-  /* Wide screen optimizations */
-}
-```
+## Media Query Pattern
 
-### Usage Rules
-1. Write mobile styles first (base layer)
-2. Use `min-width` media queries to enhance for larger screens
-3. Never use `max-width` queries that hide content
-4. Test at: 320px, 375px, 768px, 1024px, 1440px
-
-## Responsive Patterns
-
-### 1. Typography Scaling
-
-Base font size defined in design system: `16.5px`
+Write **mobile-first** with `min-width` queries:
 
 ```css
-/* Mobile base */
-body {
-  font-size: var(--fs-base); /* 16.5px */
-  line-height: 1.85;
+/* Mobile base (≤568px): default styles */
+.component {
+  font-size: var(--fs-sm);
+  padding: var(--sp-3);
 }
 
-/* Slightly larger on desktop for comfort */
-@media (min-width: 1024px) {
-  body {
-    font-size: 17px;
-    line-height: 1.85;
+/* Tablet portrait (≥569px) */
+@media (min-width: 569px) {
+  .component {
+    padding: var(--sp-4);
+  }
+}
+
+/* Small desktop (≥769px) */
+@media (min-width: 769px) {
+  .component {
+    font-size: var(--fs-base);
+  }
+}
+
+/* Wide desktop (≥1200px) */
+@media (min-width: 1200px) {
+  .component {
+    padding: var(--sp-5);
   }
 }
 ```
 
+**Never** use `max-width` queries that hide content. Use them only for feature detection or combining with `min-width` for range targeting.
+
+## Responsive Patterns by Component
+
+### Typography Scaling
+
+**Body text (DESIGN.md §4.2–4.3):**
+- Desktop: 16.5px (`--fs-base`), line-height 1.85
+- Mobile ≤568px: 16px, line-height 1.8 (規範目標); current also drops to 15px ≤375px (will be fixed to 16px minimum)
+
+**Headings scale with `clamp()`:**
+- Hero title: `clamp(2.1rem, 4.5vw, 3rem)` desktop, 1.85rem mobile
+- Article title: `clamp(2.375rem, 4.2vw, 3rem)` desktop, `clamp(1.625rem, 7vw, 1.875rem)` mobile
+
 **Rules:**
-- Maintain 1.85 line-height across all breakpoints
-- Scale headings proportionally
-- Never reduce font size below 16px on mobile
-- Chinese-English mixed text needs careful spacing
+- Maintain 1.85 line-height for long-form content across breakpoints
+- Never reduce body font below 16px
+- Scale headings proportionally, not by fixed steps
+- Chinese-English mixed text: same sizing (Inter for English, system for Chinese)
 
-### 2. Table Responsiveness
+### Table Responsiveness
 
-**Critical requirement:** Tables MUST scroll horizontally on narrow screens, never compress.
+**Critical requirement (DESIGN.md §2.2 & §7.6):** Tables MUST scroll horizontally on narrow screens, never compress columns.
 
 ```css
-.table-wrapper {
+.table-copy-scroll {
   overflow-x: auto;
-  -webkit-overflow-scrolling: touch; /* Smooth scroll on iOS */
+  -webkit-overflow-scrolling: touch; /* Smooth iOS scroll */
   margin: var(--sp-4) 0;
+  border-radius: var(--radius-lg);
 }
 
 table {
-  min-width: 600px; /* Prevent column crushing */
+  table-layout: auto; /* Never fixed */
   width: 100%;
 }
 
 th, td {
-  min-width: 100px; /* Column comfort zone */
-  padding: var(--sp-2) var(--sp-3);
-  white-space: nowrap; /* Prevent text wrapping in cells */
+  min-width: 6em; /* Comfortable column width */
+  padding: 0.5rem 0.75rem;
+  line-height: 1.6;
+}
+
+th:first-child, td:first-child,
+th:last-child, td:last-child {
+  white-space: nowrap; /* Prevent wrapping in first/last columns */
 }
 ```
 
 **Testing:**
-- Verify horizontal scroll appears on 320px viewport
-- Check zebra striping is visible
-- Ensure table borders don't break
-- Confirm no text truncation
+- Horizontal scroll appears on 320px viewport
+- Zebra striping visible
+- Table borders don't break
+- No text truncation or cell overflow
+- Copy button visible (desktop only)
+- Table keyboard-scrollable (tab into container, arrow keys work)
 
-### 3. Code Block Handling
+### Code Block Handling
 
-Code blocks should scroll horizontally with preserved formatting:
+Code blocks must scroll horizontally, never word-wrap:
 
 ```css
 pre {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   max-width: 100%;
-  padding: var(--sp-3);
-  border-radius: 8px;
+  padding: 1.5rem 1.75rem;
+  border-radius: var(--radius-lg);
+}
+
+@media (max-width: 768px) {
+  pre {
+    padding: 1rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.8rem; /* From 0.85rem */
+  }
 }
 
 code {
   white-space: pre; /* Preserve formatting */
   word-wrap: normal; /* Don't break code */
+  tab-size: 2;
 }
 ```
 
 **Rules:**
-- Never word-wrap code
+- Never word-wrap code text
 - Horizontal scroll for long lines
-- macOS window dots visible on all screens
-- Soft shadow maintained
+- Reduce padding on mobile (1rem all sides)
+- Copy button: hover-visible desktop, always-visible 44px mobile
+- Font size: 0.85rem desktop, 0.8rem mobile
 
-### 4. Image Responsiveness
+### Image Responsiveness
 
 ```css
 img {
   max-width: 100%;
   height: auto;
   display: block;
-  margin: var(--sp-4) auto;
+  margin: var(--sp-6) auto;
+  border-radius: var(--radius-lg);
 }
 
-/* Header overlay images */
-.page-header {
-  background-size: cover;
-  background-position: center;
+.post-cover {
+  aspect-ratio: 16 / 9;
+  max-height: 420px;
+  object-fit: cover;
+  margin-left: -2rem;
+  margin-right: -2rem;
+  border-radius: var(--radius-lg);
+}
+
+@media (max-width: 768px) {
+  .post-cover {
+    max-height: 220px;
+    margin-left: 0;
+    margin-right: 0;
+  }
 }
 ```
 
 **Standards:**
 - Images never overflow container
-- Maintain aspect ratio
-- Lazy load for performance
+- Maintain 16:9 aspect ratio for covers
+- Lazy load with `loading="lazy"`, `decoding="async"`
 - Local storage only (no external CDN dependency)
+- Mobile: reduce cover height, remove negative margins
 
-### 5. Navigation and Menus
+### Navigation & Menus
 
-Mobile navigation should be:
-- Touch-friendly (44px minimum target size)
-- Easy to access with thumb
-- Clear visual feedback on tap
-- Collapsible to save space
+**Desktop (≥769px):**
+- Horizontal nav bar, 66px height
+- Items inline: brand left, links center, icons right
+- Dropdowns: min-width 200px, `--radius-md`, items 0.88rem
+
+**Mobile (≤768px):**
+- Height: 56px
+- Hamburger button (top-right, 44×44px, z-index 1001)
+- Full-screen vertical drawer: slides in from right
+- Accordion submenus: `+` button expands/collapses
+- All items min-height 44px (thumb-friendly)
+- Close on item click or Esc
 
 ```css
 .nav-link {
-  min-height: 44px; /* iOS touch target guideline */
+  min-height: 44px; /* iOS touch guideline */
   padding: var(--sp-2) var(--sp-3);
   display: flex;
   align-items: center;
 }
+
+@media (max-width: 768px) {
+  .nav-link {
+    min-height: 44px;
+    padding: 12px 16px;
+  }
+}
 ```
 
-### 6. Spacing Adjustments
+### Spacing Adjustments
 
-Use design system spacing tokens with responsive overrides:
+Use design system spacing with responsive overrides:
 
 ```css
 .section {
-  padding: var(--sp-4); /* Mobile: 32px */
+  padding: var(--sp-4); /* Mobile: 16px */
 }
 
-@media (min-width: 768px) {
+@media (min-width: 769px) {
   .section {
-    padding: var(--sp-6); /* Tablet: 48px */
+    padding: var(--sp-6); /* Tablet: 32px */
   }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1200px) {
   .section {
-    padding: var(--sp-8); /* Desktop: 64px */
+    padding: var(--sp-8); /* Desktop: 48px */
   }
 }
 ```
 
-**Maintain 8px grid system across all breakpoints.**
+**Maintain 8px grid** (`--sp-*` tokens) across all breakpoints. Mobile and desktop differ in scale (sp-4 vs sp-6), not in grid base.
 
-### 7. Reading Width Optimization
+### Reading Width & Container Optimization
 
-Long-form content should have optimal line length:
+**Article body (DESIGN.md §4.4 & §5.2):**
+- Max-width: **40em** (~660px, ~40 Chinese characters per line)
+- Never widen to 46em or 800px (old values being phased out)
 
 ```css
-.content {
-  max-width: 100%;
-  padding: 0 var(--sp-3);
+.post-content {
+  max-width: 40em;
+  margin: 0 auto;
+  padding: 0 var(--sp-4);
 }
 
-@media (min-width: 768px) {
-  .content {
-    max-width: 720px;
-    margin: 0 auto;
-  }
-}
-
-@media (min-width: 1024px) {
-  .content {
-    max-width: 800px;
+@media (min-width: 769px) {
+  .post-content {
+    padding: 0 var(--sp-5);
   }
 }
 ```
 
-**Optimal reading line length:** 60-80 characters (~800px for Chinese-English mixed content)
+**Container widths (DESIGN.md §5.2):**
+- General: 1100px (`--container-wide`)
+- Homepage: 1320px
+- Article/list pages: 920px (list), 800px (article shell), 40em (~660px, body)
+- Hero text: 640px
+- Search box: 480px
 
-## Component-Specific Guidelines
+**Optimal line length:** 60–80 characters per line = ~40 Chinese characters = 40em container.
 
-### Article Cards
-- Stack vertically on mobile
-- 2-column grid on tablet (768px+)
-- 3-column grid on desktop (1024px+)
-- Maintain aspect ratio for thumbnail images
+## Grid & Layout Patterns
 
-### Sidebars
-- Full-width on mobile (below content)
-- 30% width on desktop (1024px+)
-- Table of contents sticky on desktop only
+### Homepage Layout (DESIGN.md §5.3 & §11.1)
 
-### Footer
-- Stack sections vertically on mobile
-- Multi-column on tablet and desktop
-- Maintain consistent spacing
+**≥1200px (wide desktop):**
+- Hero: centered single column, search box 480px
+- Weekly板: `3fr / 2fr` two-column (lead + sidebar), plus 3-column row below
+- Featured card: left image 52% + right text
+- Article Bento: 4-column base grid, first card spans 2×2, next two span 2×1 each, rest span 2×1
+
+**≤1199px:**
+- Weekly板 → single column row cards
+
+**≤980px:**
+- Article Bento → 2-column equal-width grid, first card no longer enlarged
+
+**≤860px:**
+- Weekly板 sidebar disappears, all row cards
+
+**≤768px:**
+- Featured card → vertical (image top, text below)
+- All cards stack, 1 column
+
+**≤560px:**
+- Series导览卡 → 1 column (from 3 columns ≥860px, 2 columns ≥560px)
+
+### Article Page Layout (DESIGN.md §5.3 & §11.2)
+
+**≥1200px:**
+- Left fixed TOC: width 232px, left 20px, sticky
+- Article content: centered 40em
+
+**<1200px:**
+- TOC moves below cover as collapsible card
+- Full-width article shell (800px max), content still 40em
+
+**≤768px:**
+- TOC default collapsed
+- All single column
+
+### List Page Layout (DESIGN.md §5.3 & §11.4)
+
+**≥769px:**
+- First post: tall vertical featured card (image 300px)
+- Rest: horizontal row cards (left thumbnail 200px + right text)
+
+**≤768px:**
+- All cards vertical
+- Thumbnails: 180px (row cards), 200px (lead card)
+- Excerpts hidden or reduced to 2 lines
+
+## Component-Specific Responsive Rules
+
+### Cards
+
+**Desktop:**
+- Cards maintain designed aspect ratios
+- Excerpts: 2–4 lines
+- Hover effects: lift 2px, image scale 1.02
+
+**Tablet (≤768px):**
+- All horizontal cards → vertical
+- Thumbnails: fixed heights (140–200px)
+- Excerpts: reduce to 2 lines or hide
+- Padding: reduce from 20–32px to 14–22px
+
+**Mobile (≤568px):**
+- Full-width cards
+- Title font size: reduce 10–20%
+- Meta info: single line, may wrap
+- Tags: max 2 visible
+- Hover effects: disabled (touch has no hover)
+
+### Sidebars & Columns
+
+**General rule:** Stack columns vertically on mobile.
+
+- **Article TOC:** ≥1200px fixed left, <1200px below cover
+- **Homepage weekly sidebar:** ≥860px beside lead card, <860px stacked below
+- **Footer columns:** ≥769px multi-column, <769px single stack
+
+### Touch Targets (DESIGN.md §9.3 & §10)
+
+**Minimum size:** 44×44px (iOS Human Interface Guidelines)  
+**Minimum spacing:** 8px between targets
+
+**Examples:**
+- Mobile nav items: 44px min-height
+- Mobile hamburger button: 44×44px
+- Mobile share buttons: 44px circle (from 40px desktop)
+- Mobile back-to-top: 44px circle
+- Mobile code/table copy buttons: 44px square (always visible, not hover-only)
+
+```css
+@media (max-width: 768px) {
+  .icon-btn {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 10px;
+  }
+}
+```
 
 ## Testing Checklist
 
-Before committing layout changes:
+Before committing layout changes, test at **all four breakpoints**:
 
 ### Visual Testing
-- [ ] Test on 320px viewport (iPhone SE)
-- [ ] Test on 375px viewport (iPhone standard)
-- [ ] Test on 768px viewport (iPad portrait)
-- [ ] Test on 1024px viewport (iPad landscape / small laptop)
-- [ ] Test on 1440px+ viewport (desktop)
+
+- [ ] **≤375px** (iPhone SE, narrow phone): Text readable, no horizontal page scroll, touch targets ≥44px
+- [ ] **≤568px** (standard phone): Body 16px, cards stack, tables/code scroll horizontally
+- [ ] **569–768px** (tablet portrait): Hamburger menu works, all cards vertical, search box functional
+- [ ] **769–1199px** (small desktop): Navigation horizontal, TOC below cover, Bento 2-column
+- [ ] **≥1200px** (wide desktop): Fixed left TOC, weekly板 2-column, article Bento full grid
 
 ### Functional Testing
-- [ ] Tables scroll horizontally on mobile
-- [ ] Code blocks scroll without breaking
-- [ ] Images scale properly
-- [ ] Navigation usable with touch
-- [ ] No horizontal page scroll (except tables/code)
-- [ ] Text remains readable at all sizes
-- [ ] Spacing follows 8px grid
-- [ ] Links have adequate touch targets (44px+)
+
+- [ ] Tables scroll horizontally on mobile, no column crush
+- [ ] Code blocks scroll without breaking layout
+- [ ] Images scale properly, maintain aspect ratio
+- [ ] Navigation usable with touch (mobile) and mouse (desktop)
+- [ ] No horizontal page scroll (except inside table/code containers)
+- [ ] Text remains readable at all sizes (≥16px body)
+- [ ] Spacing follows 8px grid (`--sp-*` tokens)
+- [ ] Links/buttons have adequate touch targets (≥44px mobile)
+- [ ] Hamburger menu opens/closes, accordion submenus expand
+- [ ] TOC appears/collapses correctly, scrolls active item into view
 
 ### Content Testing
-- [ ] Typography hierarchy clear on mobile
-- [ ] No content hidden or truncated
+
+- [ ] Typography hierarchy clear on mobile (H2 distinguishable from H3)
+- [ ] No content hidden or truncated (except intentional 2–3 line clamps on card titles/excerpts)
 - [ ] Blockquotes readable on narrow screens
-- [ ] Lists have proper indentation
-- [ ] Headers don't overflow
+- [ ] Lists have proper indentation, don't overflow
+- [ ] Headers don't overflow or wrap awkwardly
+- [ ] Cover images display (not broken 404s)
+- [ ] Search modal works on mobile, keyboard shortcuts disabled (or adapted)
 
 ### Performance Testing
-- [ ] Images lazy load
-- [ ] No layout shift during load
-- [ ] Smooth scrolling on touch devices
-- [ ] No jank during animations
 
-## Common Issues and Solutions
+- [ ] Images lazy load (`loading="lazy"`)
+- [ ] No layout shift during load (width/height declared or aspect-ratio set)
+- [ ] Smooth scrolling on touch devices (no jank)
+- [ ] Animations respect `prefers-reduced-motion`
+- [ ] No jank during card hover animations (use `transform`, not `margin`/`width`)
 
-### Issue: Table Text Gets Crushed on Mobile
-**Solution:** Wrap table in scrollable container, set minimum column widths.
+## Common Responsive Issues & Solutions
+
+### Issue: Table Text Crushed on Mobile
+**Wrong:** Table columns squeezed to fit viewport, Chinese characters wrap every 1–2 chars.  
+**Solution:** Wrap table in `.table-copy-scroll` with `overflow-x: auto`, set `th,td { min-width: 6em }`, first/last columns `white-space: nowrap`.
 
 ### Issue: Code Block Breaks Layout
-**Solution:** Set `overflow-x: auto` on `pre` element, use `white-space: pre`.
+**Wrong:** Code wraps onto multiple lines, line numbers misalign.  
+**Solution:** `pre { overflow-x: auto; } code { white-space: pre; word-wrap: normal; }`. Never word-wrap code.
 
 ### Issue: Touch Targets Too Small
-**Solution:** Increase padding/height to minimum 44px for all interactive elements.
+**Wrong:** Icon buttons 32×32px or less on mobile.  
+**Solution:** `@media (max-width: 768px) { .icon-btn { min-width: 44px; min-height: 44px; } }`
 
 ### Issue: Horizontal Page Scroll
-**Solution:** Set `overflow-x: hidden` on body, ensure no child elements exceed viewport width.
+**Wrong:** Element exceeds viewport, causes page-wide horizontal scroll bar.  
+**Solution:** Set `overflow-x: hidden` on `body` only as last resort. Better: find offending element (often 100vw + padding, or fixed-width px value), use `max-width: 100%` or container queries.
 
 ### Issue: Font Too Small on Mobile
-**Solution:** Never go below 16px base font size; use `font-size: var(--fs-base)`.
+**Wrong:** Body text 14px or less on small screens.  
+**Solution:** Minimum 16px body text on mobile. Current code drops to 15px ≤375px; this will be fixed to 16px minimum per DESIGN.md §13.4 item 8.
 
-## Browser Testing
+### Issue: Hidden Hover-Only Actions
+**Wrong:** Copy button only visible on hover; mobile users never see it.  
+**Solution:** On touch devices, make copy button always visible + 44px min size. Use `@media (hover: none)` or `@media (max-width: 768px)` to show permanently.
 
-Minimum supported browsers:
+### Issue: Navbar Doesn't Stack on Mobile
+**Wrong:** Desktop horizontal nav cramped into 320px, items overlap.  
+**Solution:** `@media (max-width: 768px)` → hamburger menu + vertical drawer. All items min-height 44px.
+
+### Issue: TOC Covers Content
+**Wrong:** Fixed-left TOC overlays article text on narrow desktop (1000–1199px).  
+**Solution:** Only fix TOC left ≥1200px. Below that, TOC is in document flow below cover.
+
+## Browser & Device Support
+
+**Minimum supported browsers (DESIGN.md §9):**
 - iOS Safari 13+
 - Chrome 90+ (desktop/mobile)
 - Firefox 88+
 - Edge 90+
 
-**Note:** W.ai blog uses modern CSS (custom properties, grid, flexbox). No IE11 support required.
+**Modern CSS used:** Custom properties, Grid, Flexbox, `clamp()`, `aspect-ratio`, `backdrop-filter` (with fallback), `prefers-reduced-motion`.
 
-## References
-
-- Design system: `/style-guide.md`
-- CSS custom properties: Defined in main stylesheet
-- Breakpoint examples: `/_layouts/` templates
-- Mobile-first methodology: Default site behavior
+**No IE11 support** required.
 
 ## Tools
 
-1. **Browser DevTools:** Use device emulation for viewport testing
-2. **Jekyll serve:** Local preview server
-3. **Browser Stack / Lambda Test:** Cross-device testing (if available)
+1. **Browser DevTools:** Device emulation for viewport testing
+2. **Jekyll serve:** Local preview server (`bundle exec jekyll serve`)
+3. **Responsive Design Mode:** Firefox/Chrome DevTools, test at exact breakpoint px values
+4. **Physical devices:** Test on actual iPhone/iPad/Android if available
+5. **Lighthouse:** Check mobile performance/accessibility
+
+## References
+
+- **Design spec:** `DESIGN.md` (section 9: Responsive Behavior)
+- **Breakpoints:** DESIGN.md §9.1
+- **Touch targets:** DESIGN.md §9.3 & §10
+- **CSS tokens:** `assets/main.scss` (responsive overrides scattered throughout)
+- **Layout templates:** `_layouts/default.html`, `_layouts/single.html`
+- **Current AGENTS.md:** Development workflow, testing requirements
 
 ---
 
-**Remember:** Responsive design is not about "mobile version vs desktop version." It's about one continuous experience that adapts gracefully to any screen size while preserving content integrity and design system consistency.
+**Remember:** Responsive design is not "mobile version vs desktop version." It's one continuous experience that adapts gracefully to any screen size while preserving content integrity and design system consistency. Tables and code scroll horizontally; everything else stacks or reflows.
