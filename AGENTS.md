@@ -23,6 +23,8 @@
 | 路径 | 说明 |
 |---|---|
 | `DESIGN.md` | **设计系统规范**（唯一设计真相源） |
+| `COMPONENT.md` | 组件手册：用途、结构、状态、交互与无障碍（视觉仍以 `DESIGN.md` 为准） |
+| `CONTENT.md` | 内容手册：封面、摘要、图注、来源，以及周报与深度文章的组织 |
 | `_config.yml` | Jekyll 配置 |
 | `_layouts/` | 页面布局模板（`default.html`、`single.html`、`list.html` 等） |
 | `_includes/` | 可复用组件（`head.html`、`search-modal.html`、`post-category.html` 等） |
@@ -121,7 +123,7 @@ UI/UX 相关的操作性指导已抽取为独立技能，放置在 `.agents/skil
 - **visual-content-creation**：内容创建指南，涵盖 front matter、图片、表格、代码块的正确使用
 - **responsive-layout**：响应式布局模式，确保所有组件在各设备上正常工作
 
-这些技能文件将 `DESIGN.md` 操作化为具体的工作流程和检查清单。**`DESIGN.md` 仍然是设计规范的唯一真相源**，技能文件只是帮助 Agent 应用这些规范。
+这些技能文件将 `DESIGN.md` 操作化为具体的工作流程和检查清单。**`DESIGN.md` 仍然是设计规范的唯一真相源**，技能文件只是帮助 Agent 应用这些规范。组件的用途、状态、交互与无障碍见 `COMPONENT.md`；封面、摘要、图注、来源，以及周报与深度文章的组织见 `CONTENT.md`。
 
 ### 品牌冻结
 
