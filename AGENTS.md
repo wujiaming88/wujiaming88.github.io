@@ -113,6 +113,16 @@ bundle exec jekyll build
 - 多栏正文（保持单栏）
 - 写死的颜色、间距、圆角数值
 
+### UI/UX 技能文件
+
+UI/UX 相关的操作性指导已抽取为独立技能，放置在 `.agents/skills/` 目录：
+
+- **design-system-compliance**：设计系统合规性检查，确保视觉和前端变更符合 `DESIGN.md` 规范
+- **visual-content-creation**：内容创建指南，涵盖 front matter、图片、表格、代码块的正确使用
+- **responsive-layout**：响应式布局模式，确保所有组件在各设备上正常工作
+
+这些技能文件将 `DESIGN.md` 操作化为具体的工作流程和检查清单。**`DESIGN.md` 仍然是设计规范的唯一真相源**，技能文件只是帮助 Agent 应用这些规范。
+
 ### 品牌冻结
 
 - **品牌视觉**：暖白底 `#f8f7f4`、靛蓝主色 `#4f46e5`、近黑深色 `#0a0a0b`，不可重新定位
