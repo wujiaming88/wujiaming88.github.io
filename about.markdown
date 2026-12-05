@@ -20,10 +20,7 @@ permalink: /about/
 .about-hero h1 {
     font-size: 3rem;
     font-weight: 800;
-    background: linear-gradient(135deg, var(--accent), var(--accent-light), var(--accent-cyan));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    color: var(--text-heading);  /* 移除渐变，使用标题色 */
     margin: 0 0 0.5rem;
     border: none;
     padding: 0;
@@ -112,7 +109,6 @@ permalink: /about/
 }
 
 .dir-emoji {
-    font-size: 1.5rem;
     width: 44px;
     height: 44px;
     display: flex;
@@ -121,6 +117,7 @@ permalink: /about/
     background: var(--tag-bg);
     border-radius: var(--radius-md);
     flex-shrink: 0;
+    color: var(--accent);  /* SVG 图标使用主色 */
 }
 
 .dir-body h4 {
@@ -154,10 +151,7 @@ permalink: /about/
 .stats-row .num {
     font-size: 2.25rem;
     font-weight: 800;
-    background: linear-gradient(135deg, var(--accent), var(--accent-light));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    color: var(--accent);  /* 移除渐变，使用纯主色 */
     margin-bottom: 4px;
 }
 
@@ -187,7 +181,7 @@ permalink: /about/
     width: 40px;
     height: 3px;
     border-radius: 2px;
-    background: linear-gradient(135deg, var(--accent), var(--accent-light));
+    background: var(--accent);  /* 移除渐变，使用纯主色 */
 }
 
 .contact-btns {
@@ -222,7 +216,7 @@ permalink: /about/
 }
 
 .contact-btn-primary {
-    background: linear-gradient(135deg, var(--accent), var(--accent-light));
+    background: var(--accent);  /* 移除渐变，使用纯主色 */
     color: #fff;
 }
 
@@ -250,7 +244,7 @@ permalink: /about/
         <div class="about-logo">
             <span class="al-w">W</span><span class="al-dot"></span><span class="al-ai">ai</span>
         </div>
-        <p>探索 AI 技术 · 记录深度研究</p>
+        <p>探索 AI 前沿 · 记录工程实践</p>
     </section>
 
     <section class="about-section">
@@ -264,19 +258,27 @@ permalink: /about/
         <div class="about-section-title">研究方向</div>
         <div class="direction-list">
             <div class="dir-card">
-                <div class="dir-emoji">🤖</div>
+                <div class="dir-emoji">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="10" x="3" y="11" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" x2="8" y1="16" y2="16"/><line x1="16" x2="16" y1="16" y2="16"/></svg>
+                </div>
                 <div class="dir-body"><h4>AI Agent</h4><p>Agent 编排、多Agent协作、自动化工作流</p></div>
             </div>
             <div class="dir-card">
-                <div class="dir-emoji">🧠</div>
+                <div class="dir-emoji">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg>
+                </div>
                 <div class="dir-body"><h4>大语言模型</h4><p>LLM 原理、应用场景、性能评测</p></div>
             </div>
             <div class="dir-card">
-                <div class="dir-emoji">🔧</div>
+                <div class="dir-emoji">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                </div>
                 <div class="dir-body"><h4>工程实践</h4><p>开发工具、架构设计、最佳实践</p></div>
             </div>
             <div class="dir-card">
-                <div class="dir-emoji">📊</div>
+                <div class="dir-emoji">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" x2="12" y1="20" y2="10"/><line x1="18" x2="18" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="16"/></svg>
+                </div>
                 <div class="dir-body"><h4>技术调研</h4><p>开源项目分析、论文解读、选型对比</p></div>
             </div>
         </div>
@@ -291,8 +293,14 @@ permalink: /about/
     <section class="about-section">
         <div class="about-section-title">联系方式</div>
         <div class="contact-btns">
-            <a class="contact-btn contact-btn-primary" href="https://github.com/wujiaming88" target="_blank">💻 GitHub →</a>
-            <a class="contact-btn contact-btn-outline" href="mailto:garming.wu@gmail.com">✉️ garming.wu@gmail.com</a>
+            <a class="contact-btn contact-btn-primary" href="https://github.com/wujiaming88" target="_blank">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+                GitHub →
+            </a>
+            <a class="contact-btn contact-btn-outline" href="mailto:garming.wu@gmail.com">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m2 7 8.97 5.7a1.94 1.94 0 0 0 2.06 0L22 7"/></svg>
+                garming.wu@gmail.com
+            </a>
         </div>
     </section>
 </div>

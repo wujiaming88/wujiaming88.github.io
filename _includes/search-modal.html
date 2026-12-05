@@ -5,7 +5,7 @@
   <div class="search-modal-overlay" onclick="closeSearchModal()"></div>
   <div class="search-modal-container" role="dialog" aria-modal="true" aria-label="站内搜索">
     <div class="search-modal-header">
-      <span class="search-modal-icon" aria-hidden="true">🔍</span>
+      <svg class="search-modal-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
       <input
         type="text"
         id="searchModalInput"
@@ -689,7 +689,7 @@ window.__searchDiscovery = {
     highlightedIndex = -1;
     var d = window.__searchDiscovery;
     if (!d) {
-      searchResults.innerHTML = '<div class="search-modal-empty"><div class="search-empty-icon">🔍</div>'
+      searchResults.innerHTML = '<div class="search-modal-empty"><svg class="search-empty-icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>'
         + '<div class="search-empty-text">输入关键词搜索文章</div></div>';
       return;
     }
@@ -746,7 +746,7 @@ window.__searchDiscovery = {
   function showEmpty(query) {
     if (!searchResults) return;
     searchResults.innerHTML = '<div class="search-modal-empty">'
-      + '<div class="search-empty-icon">🔍</div>'
+      + '<svg class="search-empty-icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>'
       + '<div class="search-empty-text">未找到"' + escapeHtml(query) + '"相关的文章</div>'
       + '<div class="search-empty-hint">换个关键词，或看看下面的系列与标签</div></div>';
   }
